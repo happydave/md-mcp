@@ -9,6 +9,9 @@ A standalone Go MCP server that exposes markdown editing and navigation tools ov
 | `md-headings` | List all headings in a file with level and line number |
 | `md-section-read` | Extract a section by heading name |
 | `md-section-replace` | Replace a section by heading name |
+| `md-section-append` | Append content to the end of a section without replacing it |
+| `md-section-move` | Move a section by heading name to the end of another file |
+| `md-frontmatter-set` | Set a top-level YAML frontmatter key (update, insert, or create) |
 | `md-heading-renumber` | Renumber all headings sequentially per level (idempotent) |
 | `md-heading-promote` | Promote a heading by one level at a given line |
 | `md-heading-demote` | Demote a heading by one level at a given line |
@@ -63,6 +66,18 @@ Extracts the section starting at the named heading (case-insensitive) through th
 ### `md-section-replace`
 
 Replaces a section by name. The `content` parameter must include the heading line.
+
+### `md-section-append`
+
+Appends `content` to the end of the named section — after its last non-blank line and before the next heading of equal or shallower depth. Use it to add a list item or paragraph without rewriting the whole section. The content is inserted verbatim, so include any leading blank line yourself.
+
+### `md-section-move`
+
+Moves the named section from `source_path` to the end of `dest_path`. Both files are validated before any write. It is **not** atomic across files: the destination is written first, then the source is rewritten without the section — so an interrupted move leaves a duplicate, never a loss. The section is appended after one blank line.
+
+### `md-frontmatter-set`
+
+Sets a top-level YAML frontmatter `key` to `value`. If the key exists it is replaced in place; if the block exists but lacks the key, the field is inserted before the closing `---`; if there is no frontmatter block, one is created at the top of the file. Only top-level (unindented) keys are matched, and the value is written verbatim (you handle any YAML quoting).
 
 ### `md-heading-renumber`
 
