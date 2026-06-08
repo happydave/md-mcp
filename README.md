@@ -22,7 +22,7 @@ All tools accept absolute paths to `.md` files only. All write operations are at
 ## Build
 
 ```sh
-go build -o md-mcp .
+go build -o md-mcp ./cmd/md-mcp/
 ```
 
 ## Test
